@@ -1,6 +1,8 @@
 :root {
   --primary-color: #3f4338;
   --bkg-color: #fffbf2;
+  --accent-1-color: #437313;
+  --accent-2-color: #8a9a1a;
   --separator-extra-width: 30px;
 }
 
@@ -106,6 +108,7 @@ h1 {
 
 h2 {
   font-size: 36px;
+  margin-top: 20px;
   margin-bottom: 5px;
   font-weight: bold;
 }
@@ -117,11 +120,11 @@ h3 {
 }
 
 a {
-  color: #437313;
+  color: var(--accent-1-color);
 }
 
 a:visited {
-  color: #8a9a1a;
+  color: var(--accent-2-color);
 }
 
 hr {
@@ -143,14 +146,20 @@ hr {
   font-size: 24px;
 }
 
-.subtitle-list>li:not(:last-child)::after {
+.subtitle-list>li::after {
   margin: 0 10px;
   content: "|";
+}
+
+.subtitle-list>li:last-child::after {
+  margin: 0;
+  content: "";
 }
 
 .sitenav {
   display: flex;
   justify-content: center;
+  align-items: center;
   font-family: "Nanum Myeongjo", serif;
   font-style: italic;
   font-weight: bold;
@@ -164,10 +173,26 @@ hr {
   padding: 0;
   flex-grow: 1;
   max-width: 800px;
+  text-align: center;
 }
 
 .sitenav a {
   color: inherit;
+  text-decoration: none;
+}
+
+.sitenav a:hover {
+  text-decoration: underline;
+}
+
+#sitenav-burger-button {
+  border: none;
+  background: none;
+  cursor: pointer;
+}
+
+#sitenav-burger-button>img {
+  width: 50px;
 }
 
 header {
@@ -235,9 +260,12 @@ header {
   margin-bottom: 40px;
 }
 
-#rsvp {
+#rsvp h2 {
   font-size: 52px;
   margin-top: 0;
+}
+
+#rsvp a:hover {
   text-decoration: underline;
 }
 
@@ -257,4 +285,189 @@ tr:last-child>td {
 
 td:first-child>p {
   margin-right: 10px;
+}
+
+.background-image-container {
+  position: relative;
+}
+
+.background-image {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 50%;
+}
+
+.dual-image-container {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+@media (min-width: 801px) {
+  #sitenav-burger-button {
+    display: none !important;
+  }
+}
+
+@media (max-width: 800px) {
+  .card-fixed-width {
+    width: 255px
+  }
+
+  .sitenav {
+    flex-direction: column;
+  }
+
+  .sitenav>ul {
+    flex-direction: column;
+  }
+
+  .sitenav>ul>li {
+    height: 0;
+    transition: height .5s;
+    overflow: hidden;
+  }
+
+  .sitenav>ul.active>li {
+    height: 1.5em;
+  }
+
+  header {
+    margin-bottom: 0;
+  }
+}
+
+@media (min-width: 601px) {
+  .hide-on-desktop {
+    display: none !important;
+  }
+}
+
+/* Mobile Breakpoint: 600px*/
+
+@media (max-width: 600px) {
+
+  #rsvp {
+    width: 240px;
+    z-index: 10;
+  }
+
+  .margin-image {
+    position: absolute;
+    flex-shrink: 0;
+    z-index: 0;
+  }
+
+  .margin-image:first-child {
+    left: calc(-5px - (40% / 5));
+  }
+
+  .margin-image:not(:first-child) {
+    right: calc(-5px - (40% / 5));
+  }
+
+  .margin-image>img {
+    width: 175px;
+  }
+
+  .hide-on-mobile {
+    display: none !important;
+  }
+
+  h1 {
+    font-size: 46px;
+  }
+
+  h2 {
+    font-size: 30px;
+  }
+
+  h3 {
+    font-size: 24px;
+  }
+
+  body {
+    font-size: 16px;
+  }
+
+  .subtitle-list {
+    font-size: 20px;
+    flex-wrap: wrap;
+  }
+
+  .subtitle-list>li::after {
+    margin: 0;
+    content: "";
+  }
+
+  .subtitle-list>li:first-child::after {
+    margin: 0 10px;
+    content: "|";
+  }
+
+  .subtitle-list>li:last-child {
+    width: 100%;
+    text-align: center;
+  }
+
+  .row {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-around;
+    align-items: center;
+    margin: 0 20px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card-fixed-width {
+    width: auto;
+  }
+}
+
+@media (max-width: 525px) {
+  h1 {
+    font-size: 44px;
+  }
+}
+
+@media (max-width: 450px) {
+
+  h1 {
+    font-size: 36px;
+  }
+
+  .margin-image>img {
+    width: 150px;
+  }
+
+  .margin-image:first-child {
+    left: calc(-30px - (40% / 5));
+  }
+
+  .margin-image:not(:first-child) {
+    right: calc(-30px - (40% / 5));
+  }
+
+  #rsvp {
+    width: 180px;
+  }
+}
+
+@media (max-width: 359px) {
+  .margin-image:first-child {
+    left: calc(-60px - (40% / 5));
+  }
+
+  .margin-image:not(:first-child) {
+    right: calc(-60px - (40% / 5));
+  }
 }

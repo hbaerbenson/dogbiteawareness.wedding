@@ -6,6 +6,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Home - Audrey & Henry</title>
   <link href="/style.v0.css" rel="stylesheet" type="text/css" media="all">
+  <script src="/util.js"></script>
 </head>
 
 <body>
@@ -20,7 +21,10 @@
         </ul>
       </hgroup>
       <nav class="sitenav">
-        <ul>
+        <button id="sitenav-burger-button" onclick="toggleBurgerMenu()">
+          <img src="/images/burger-menu-placeholder.webp" alt="">
+        </button>
+        <ul id="sitenav-burger-list">
           <li><a href="/">Home</a></li>
           <li><a href="/wedding-day/">Wedding day</a></li>
           <li><a href="/places-to-stay/">Places to stay</a></li>
@@ -31,10 +35,10 @@
       </nav>
     </header>
     <main>
-      <div class="row">
+      <div class="row background-image-container">
         <div class="col margin-image"><img src="/images/margin-flowers-left.webp" alt=""></div>
-        <hgroup class="col vertical-separator-container card">
-          <h2 id="rsvp"><a href="https://forms.gle/i1iu95kba97hymbx5">RSVP&nbsp;here</a></h2>
+        <hgroup id="rsvp" class="col vertical-separator-container card">
+          <h2><a href="https://forms.gle/i1iu95kba97hymbx5">RSVP&nbsp;here</a></h2>
           <span class="vertical-separator"></span>
           <p>We can't wait to see you!</p>
         </hgroup>
