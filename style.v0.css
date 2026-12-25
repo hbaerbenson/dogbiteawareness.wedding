@@ -43,10 +43,24 @@
   font-weight: bold;
 }
 
+/* Tangerine */
+
+@font-face {
+  font-family: "Tangerine";
+  src: url(/fonts/Tangerine/Tangerine-Regular.ttf);
+}
+
+@font-face {
+  font-family: "Tangerine";
+  src: url(/fonts/Tangerine/Tangerine-Bold.ttf);
+  font-weight: bold;
+}
+
 body {
   background-color: var(--bkg-color);
   color: var(--primary-color);
   font-family: "Playfair Display", serif;
+  font-size: 18px;
   display: flex;
   justify-content: center;
   margin: 0;
@@ -73,23 +87,47 @@ h2 a,
 h3 a,
 h4 a,
 h5 a,
-h6 a {
+h6 a,
+h1 a:visited,
+h2 a:visited,
+h3 a:visited,
+h4 a:visited,
+h5 a:visited,
+h6 a:visited {
   color: inherit;
   text-decoration: inherit;
 }
 
 h1 {
-  font-size: 38px;
+  font-size: 52px;
   margin-bottom: 8px;
+  font-weight: bold;
 }
 
 h2 {
-  font-size: 26px;
+  font-size: 36px;
   margin-bottom: 5px;
+  font-weight: bold;
 }
 
-p {
-  margin: 0;
+h3 {
+  font-size: 30px;
+  margin-bottom: 5px;
+  font-weight: regular;
+}
+
+a {
+  color: #437313;
+}
+
+a:visited {
+  color: #8a9a1a;
+}
+
+hr {
+  border: none;
+  border-top: 2px solid var(--primary-color);
+  margin: 30px 0;
 }
 
 .title-group {
@@ -102,6 +140,7 @@ p {
   justify-content: center;
   list-style-type: none;
   padding: 0;
+  font-size: 24px;
 }
 
 .subtitle-list>li:not(:last-child)::after {
@@ -109,27 +148,38 @@ p {
   content: "|";
 }
 
-
+.sitenav {
+  display: flex;
+  justify-content: center;
+  font-family: "Nanum Myeongjo", serif;
+  font-style: italic;
+  font-weight: bold;
+}
 
 .sitenav>ul {
   display: flex;
   flex-direction: row;
   justify-content: space-around;
-  font-size: 13px;
-  font-style: italic;
   list-style-type: none;
   padding: 0;
+  flex-grow: 1;
+  max-width: 800px;
 }
 
 .sitenav a {
   color: inherit;
 }
 
+header {
+  margin-bottom: 50px;
+}
+
 .row {
   display: flex;
   flex-direction: row;
-  justify-content: space-between;
+  justify-content: space-around;
   align-items: stretch;
+  margin: 20px 0;
 }
 
 .col {
@@ -137,6 +187,15 @@ p {
   flex-direction: column;
   justify-content: center;
   align-items: center;
+}
+
+.margin-image {
+  flex-shrink: 1;
+  max-width: 400px;
+}
+
+.margin-image>img {
+  width: 100%;
 }
 
 .vertical-separator {
@@ -155,6 +214,47 @@ p {
   padding-right: var(--separator-extra-width);
 }
 
+.card {
+  text-align: center;
+  font-family: "Nanum Myeongjo";
+  margin-left: 10px;
+  margin-right: 10px;
+}
+
+.card-fixed-width {
+  width: 300px
+}
+
+.card-subtitle {
+  font-size: 24px;
+  margin: 0;
+}
+
+.section-subtitle {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
 #rsvp {
-  font-size: 38px;
+  font-size: 52px;
+  margin-top: 0;
+  text-decoration: underline;
+}
+
+.french {
+  /* ewwwwwwww */
+  font-family: "Tangerine";
+  font-size: 2em;
+}
+
+tr>td {
+  border-bottom: 1px solid #e0dacf;
+}
+
+tr:last-child>td {
+  border-bottom: none;
+}
+
+td:first-child>p {
+  margin-right: 10px;
 }
