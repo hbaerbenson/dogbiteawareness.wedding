@@ -21,7 +21,7 @@
         </ul>
       </hgroup>
       <nav class="sitenav">
-        <button id="sitenav-burger-button" onclick="toggleBurgerMenu()">
+        <button id="sitenav-burger-button" class="hide-on-desktop" onclick="toggleBurgerMenu()">
           <img src="/images/burger-menu-placeholder.webp" alt="">
         </button>
         <ul id="sitenav-burger-list">
@@ -36,15 +36,24 @@
     </header>
     <main>
       <div class="row">
-        <div class="col margin-image"><img src="/images/audrey-with-a-funnel-on-her-head.webp"
+        <div class="col margin-image hide-on-mobile"><img src="/images/audrey-with-a-funnel-on-her-head.webp"
             alt="Audrey wearing a funel on her head"></div>
         <hgroup class="col vertical-separator-container card">
           <h2>Page Not Found (Error 404)</h2>
           <span class="vertical-separator"></span>
           <p>Have these pictures of Audrey and Henry instead.</p>
         </hgroup>
-        <div class="col margin-image"><img src="/images/ornery-henry.webp"
+        <div class="col margin-image hide-on-mobile"><img src="/images/ornery-henry.webp"
             alt="A side profile shot of Henry looking quite ornery. Cantankerous even"></div>
+      </div>
+      <div class="row hide-on-desktop not-found-images">
+        <div class="col">
+          <img src="/images/audrey-with-a-funnel-on-her-head.webp" alt="Audrey wearing a funel on her head">
+        </div>
+        <div class="col">
+          <img src="/images/ornery-henry.webp"
+            alt="A side profile shot of Henry looking quite ornery. Cantankerous even">
+        </div>
       </div>
     </main>
   </div>
